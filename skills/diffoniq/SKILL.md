@@ -42,9 +42,21 @@ file; `sync_preview` only shows a plan.
   sides; it is counted nowhere, so tell the user what you left out.
 - **`notCompared` and `unverified` are not "identical".** Without
   `content: true`, files of equal size are not read and come back as
-  `notCompared`. When the user needs certainty ("is the backup really the
+  `notCompared`; the hint says how many. `summary.identical` counts
+  identical files only. A folder on both sides is identical only when
+  everything below it is identical and nothing in it was renamed or moved;
+  `summary.identicalFolders`,
+  `summary.differentFolders` and `summary.notComparedFolders` count such
+  folders by their content. Never add the identical ones to the unread pairs
+  and call the sum "identical". When the user needs certainty ("is the backup really the
   same?"), call again with `content: true`; Diffoniq's hash cache makes a
   repeat run cheap.
+- **A name that is not valid text** (`notUtf8: true`, counted in
+  `summary.namesNotUtf8`) shows each undecodable part as `\xNN` (Linux) or
+  `\uD800` (Windows). Never pass that shown path back: pass the entry's
+  `pathHex` as `path`, or `leftHex`/`rightHex` (in a sync plan
+  `sourceHex`/`targetHex`) as `left`/`right`, exactly as given - they start
+  with `hex:` and name the file exactly.
 - **Files kept online only are not read.** A cloud placeholder (OneDrive,
   Dropbox and other services that keep files online only) is never
   downloaded by default: its pair stays `unverified` with `onlineOnly`,
@@ -62,7 +74,8 @@ file; `sync_preview` only shows a plan.
   and for all: read them without asking.
 - **Archives are folders here.** A ZIP or 7z file can be either side of
   `compare_tree`, also against a plain folder; archives inside archives are
-  looked into.
+  looked into. Not for `sync_preview`: its source and target are folders on
+  disk, never an archive or a folder inside one.
 - **`sync_preview` defaults to `update`** (copy new and changed files, never
   delete). Use `mode: "mirror"` only when the user means an exact copy, and
   point out the `delete` count before anything else - those files would be
@@ -74,6 +87,11 @@ file; `sync_preview` only shows a plan.
   the user's window settings: `ignore_case`, `ignore_whitespace` and
   `ignore_trailing_blanks` of `compare_file` are off unless set. The answer's
   `options` list says what was in effect.
+- **A `.diffoniqignore` file counts.** It is the user's own list of what
+  never matters in that folder, so `compare_tree` and `sync_preview` honour
+  it as Diffoniq's window does; `options` says how many entries it hid and
+  the hint names it. Tell the user that part of the tree was left out, and
+  set `diffoniqignore` to false only when they want to see it.
 - `compare_file` cuts a line text at 400 characters (`leftChars`/`rightChars`
   give the full length). `convert_file` cuts a paragraph only past 2000
   (`chars`); name the sheet and row, the slide or the section it gives, not

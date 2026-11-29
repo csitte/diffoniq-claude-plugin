@@ -19,7 +19,7 @@ Claude answers from Diffoniq's comparison instead of reading the files itself.
 
 ## What the plugin contains
 
-- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.4.1`.
+- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.5.0`.
 - **A skill** (`skills/diffoniq/SKILL.md`) that tells Claude which tool answers
   which question, how to read the summary first, and when to ask before
   downloading files kept online only.
@@ -39,8 +39,9 @@ All four tools are read-only. None of them changes, copies or deletes a file;
 ## What runs, and what goes where
 
 - `npx` downloads the package [`diffoniq-mcp`](https://www.npmjs.com/package/diffoniq-mcp)
-  in exactly version 2.4.1 from the npm registry. It is a single MIT-licensed
-  JavaScript file with no dependencies, published by the maker of Diffoniq.
+  in exactly version 2.5.0 from the npm registry. It is a small MIT-licensed
+  JavaScript starter, published by the maker of Diffoniq. Its only dependencies
+  are two optional packages with the Linux program, which npm skips on Windows.
 - That file looks up where Diffoniq is installed: it reads the
   `App Paths\Diffoniq.exe` registry key that the Diffoniq installer writes,
   through `powershell.exe` and, if PowerShell is locked down, `reg.exe`. Then it
