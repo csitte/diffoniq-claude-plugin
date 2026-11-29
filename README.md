@@ -7,6 +7,21 @@ Ask "what changed between these two release folders?", "is my backup on the NAS
 complete?" or "what would mirroring this folder onto the USB drive delete?" and
 Claude answers from Diffoniq's comparison instead of reading the files itself.
 
+## Install in Claude Code
+
+This repository is also a plugin marketplace. In Claude Code 2.1.275 or later:
+
+```
+/plugin install diffoniq --marketplace csitte/diffoniq-claude-plugin
+```
+
+In earlier versions, in two steps:
+
+```
+/plugin marketplace add csitte/diffoniq-claude-plugin
+/plugin install diffoniq@diffoniq
+```
+
 ## Requirements
 
 - Windows 10 or 11, 64-bit.

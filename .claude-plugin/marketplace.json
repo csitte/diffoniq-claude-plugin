@@ -1,0 +1,20 @@
+{
+  "name": "diffoniq",
+  "owner": {
+    "name": "C.Sitte Softwaretechnik e.U.",
+    "email": "support@diffoniq.com",
+    "url": "https://diffoniq.com/"
+  },
+  "metadata": {
+    "description": "The Diffoniq plugin for Claude Code: compare folders, archives and files, and preview a folder sync, with read-only tools."
+  },
+  "plugins": [
+    {
+      "name": "diffoniq",
+      "source": "./",
+      "description": "Compare folders, archives and text files with Diffoniq, and preview what a folder sync would copy or delete. Four read-only tools; needs Diffoniq installed.",
+      "homepage": "https://diffoniq.com/guides/mcp-server/",
+      "license": "MIT"
+    }
+  ]
+}
