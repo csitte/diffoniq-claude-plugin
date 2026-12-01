@@ -7,6 +7,10 @@ Ask "what changed between these two release folders?", "is my backup on the NAS
 complete?" or "what would mirroring this folder onto the USB drive delete?" and
 Claude answers from Diffoniq's comparison instead of reading the files itself.
 
+See it in one minute: [Claude Code compares a folder with a ZIP file, shows the
+changed lines of one file and previews a mirror](https://youtu.be/oGJeytUFzss)
+(YouTube, 58 seconds, no sound).
+
 ## Install in Claude Code
 
 This repository is also a plugin marketplace. In Claude Code 2.1.275 or later:
