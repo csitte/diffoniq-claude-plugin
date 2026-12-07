@@ -32,20 +32,21 @@ In earlier versions, in two steps:
 - **Diffoniq 2.3 or later installed** ([download](https://diffoniq.com/download/)).
   A portable copy works too when the environment variable `DIFFONIQ_HOME` names
   its folder. `convert_file`, and Word, Excel and PowerPoint files in
-  `compare_file`, need Diffoniq 2.4.1 or later. The tools work in the free
+  `compare_file`, need Diffoniq 2.4.1 or later; `verify_target` and background
+  jobs need Diffoniq 2.6 or later. The tools work in the free
   30-day evaluation; Diffoniq is commercial software with a one-time licence.
 - Node.js 18 or later, for `npx`.
 
 ## What the plugin contains
 
-- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.5.0`.
+- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.6.0`.
 - **A skill** (`skills/diffoniq/SKILL.md`) that tells Claude which tool answers
   which question, how to read the summary first, and when to ask before
   downloading files kept online only.
 
 ## Tools
 
-All four tools are read-only. None of them changes, copies or deletes a file;
+All tools are read-only. None of them changes, copies or deletes a file;
 `sync_preview` only shows a plan.
 
 | Tool | What it does |
@@ -54,11 +55,14 @@ All four tools are read-only. None of them changes, copies or deletes a file;
 | `compare_file` | Two files: the lines that differ, with their line numbers on both sides. Word, Excel, PowerPoint, OpenDocument, EPUB and JSON files compare by their text, with the sheet and row, the slide or the section for every line |
 | `convert_file` | One Word, Excel, PowerPoint, OpenDocument, EPUB or JSON file as text, with the place of every line, so Claude can read a document without comparing it |
 | `sync_preview` | What synchronizing a target folder would create, copy, rename or, in mirror mode, delete |
+| `verify_target` | Checks a backup against the list of checksums that `/sync --manifest` left in it: reads every listed file back and names the files that differ, are missing or cannot be read |
+| `job_status` | Long checks run in the background: `compare_tree`, `sync_preview` and `verify_target` take `background`, and this tool says how far the job has got and gives its answer when it is done |
+| `job_cancel` | Stops a background job |
 
 ## What runs, and what goes where
 
 - `npx` downloads the package [`diffoniq-mcp`](https://www.npmjs.com/package/diffoniq-mcp)
-  in exactly version 2.5.0 from the npm registry. It is a small MIT-licensed
+  in exactly version 2.6.0 from the npm registry. It is a small MIT-licensed
   JavaScript starter, published by the maker of Diffoniq. Its only dependencies
   are two optional packages with the Linux program, which npm skips on Windows.
 - That file looks up where Diffoniq is installed: it reads the

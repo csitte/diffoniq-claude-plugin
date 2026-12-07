@@ -12,7 +12,7 @@
     {
       "name": "diffoniq",
       "source": "./",
-      "description": "Compare folders, archives and text files with Diffoniq, and preview what a folder sync would copy or delete. Four read-only tools; needs Diffoniq installed.",
+      "description": "Compare folders, archives and text files with Diffoniq, and preview what a folder sync would copy or delete, and check a backup. All tools only read; needs Diffoniq installed.",
       "homepage": "https://diffoniq.com/guides/mcp-server/",
       "license": "MIT"
     }
