@@ -78,6 +78,18 @@ All tools are read-only. None of them changes, copies or deletes a file;
   not read unless a call asks for it, because reading downloads them; the skill
   tells Claude to ask you first.
 
+## Source of the starter
+
+The folder [`server/`](server/) holds the source of the npm package
+`diffoniq-mcp`, file for file as published in version 2.6.0. It is the starter
+that `npx` runs: it finds Diffoniq on this computer and passes stdin, stdout
+and stderr through. [`server/lib/launch.js`](server/lib/launch.js) says where
+it looks.
+
+The MCP server itself is part of the Diffoniq program (`DiffoniqC.exe /mcp`
+under Windows, `diffoniq --mcp` under Linux). Diffoniq is commercial software;
+its source is not in this repository.
+
 ## Support
 
 - Guide: <https://diffoniq.com/guides/mcp-server/>
@@ -86,6 +98,7 @@ All tools are read-only. None of them changes, copies or deletes a file;
 
 ## License
 
-The files in this repository (plugin manifest, MCP entry, skill, this README)
-are MIT-licensed, see [LICENSE](LICENSE). Diffoniq itself is commercial software
-under its own licence terms: <https://diffoniq.com/eula/>.
+The files in this repository (plugin manifest, MCP entry, skill, the starter in
+`server/`, this README) are MIT-licensed, see [LICENSE](LICENSE). Diffoniq
+itself is commercial software under its own licence terms:
+<https://diffoniq.com/eula/>.
