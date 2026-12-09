@@ -33,13 +33,14 @@ In earlier versions, in two steps:
   A portable copy works too when the environment variable `DIFFONIQ_HOME` names
   its folder. `convert_file`, and Word, Excel and PowerPoint files in
   `compare_file`, need Diffoniq 2.4.1 or later; `verify_target` and background
-  jobs need Diffoniq 2.6 or later. The tools work in the free
+  jobs need Diffoniq 2.6 or later; `find_duplicates` needs Diffoniq 2.7 or
+  later. The tools work in the free
   30-day evaluation; Diffoniq is commercial software with a one-time licence.
 - Node.js 18 or later, for `npx`.
 
 ## What the plugin contains
 
-- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.6.0`.
+- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.7.0`.
 - **A skill** (`skills/diffoniq/SKILL.md`) that tells Claude which tool answers
   which question, how to read the summary first, and when to ask before
   downloading files kept online only.
@@ -51,18 +52,19 @@ All tools are read-only. None of them changes, copies or deletes a file;
 
 | Tool | What it does |
 |---|---|
-| `compare_tree` | Compares two folders or archives (ZIP, 7z, archives inside archives): what differs, what exists on one side only, what was renamed or moved |
-| `compare_file` | Two files: the lines that differ, with their line numbers on both sides. Word, Excel, PowerPoint, OpenDocument, EPUB and JSON files compare by their text, with the sheet and row, the slide or the section for every line |
+| `compare_tree` | Compares two folders or archives (ZIP, 7z, archives inside archives): what differs, what exists on one side only, what was renamed or moved. Text files can be compared as text, so that line ends, encoding and, if asked, case and blanks do not count; such pairs keep states of their own and are never called identical |
+| `compare_file` | Two files: the lines that differ, with their line numbers on both sides. Word, Excel, PowerPoint, OpenDocument, EPUB and JSON files compare by their text, with the sheet and row, the slide or the section for every line. It also says whether the files are equal byte for byte, and gives each text file its encoding and line ends |
 | `convert_file` | One Word, Excel, PowerPoint, OpenDocument, EPUB or JSON file as text, with the place of every line, so Claude can read a document without comparing it |
 | `sync_preview` | What synchronizing a target folder would create, copy, rename or, in mirror mode, delete |
 | `verify_target` | Checks a backup against the list of checksums that `/sync --manifest` left in it: reads every listed file back and names the files that differ, are missing or cannot be read |
-| `job_status` | Long checks run in the background: `compare_tree`, `sync_preview` and `verify_target` take `background`, and this tool says how far the job has got and gives its answer when it is done |
+| `find_duplicates` | The files below one or more folders that have the same content, the group that wastes the most space first. It lists and deletes nothing; which file to keep stays your decision. Archives count as files: their content is not looked into |
+| `job_status` | Long checks run in the background: `compare_tree`, `sync_preview`, `verify_target` and `find_duplicates` take `background`, and this tool says how far the job has got and gives its answer when it is done |
 | `job_cancel` | Stops a background job |
 
 ## What runs, and what goes where
 
 - `npx` downloads the package [`diffoniq-mcp`](https://www.npmjs.com/package/diffoniq-mcp)
-  in exactly version 2.6.0 from the npm registry. It is a small MIT-licensed
+  in exactly version 2.7.0 from the npm registry. It is a small MIT-licensed
   JavaScript starter, published by the maker of Diffoniq. Its only dependencies
   are two optional packages with the Linux program, which npm skips on Windows.
 - That file looks up where Diffoniq is installed: it reads the
@@ -81,7 +83,7 @@ All tools are read-only. None of them changes, copies or deletes a file;
 ## Source of the starter
 
 The folder [`server/`](server/) holds the source of the npm package
-`diffoniq-mcp`, file for file as published in version 2.6.0. It is the starter
+`diffoniq-mcp`, file for file as published in version 2.7.0. It is the starter
 that `npx` runs: it finds Diffoniq on this computer and passes stdin, stdout
 and stderr through. [`server/lib/launch.js`](server/lib/launch.js) says where
 it looks.
