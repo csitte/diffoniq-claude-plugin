@@ -18,7 +18,7 @@ run; a Debian- or Ubuntu-based image does.
 
 ## Tools
 
-All tools are read-only. Nothing is changed on disk.
+No tool changes a file. On Windows, `open_in_diffoniq` shows a comparison in a Diffoniq window; there you can edit and synchronize yourself, as in any Diffoniq window.
 
 | Tool | What it does |
 |---|---|
@@ -27,8 +27,10 @@ All tools are read-only. Nothing is changed on disk.
 | `convert_file` | Read one Word, Excel, PowerPoint, OpenDocument, EPUB or JSON file as text, each line with its sheet and row, slide or section |
 | `sync_preview` | What synchronizing a target folder would create, copy, rename or delete - a dry run. It leaves the plan as a file and names it; once the user agrees, `diffoniq --sync --execute-plan <file>` carries out exactly that plan |
 | `verify_target` | Check a backup against the list of checksums a synchronization with `--manifest` left in it: what differs, is missing or cannot be read |
-| `job_status` | How far a background job has got, and its answer when it is done. `compare_tree`, `sync_preview` and `verify_target` run as a job with `background: true`; without `job` it lists the jobs of the session |
+| `find_duplicates` | The files below one or more folders that have the same content, the group that wastes the most space first. It lists, it deletes nothing; archives are compared as files |
+| `job_status` | How far a background job has got, and its answer when it is done. `compare_tree`, `sync_preview`, `verify_target` and `find_duplicates` run as a job with `background: true`; without `job` it lists the jobs of the session |
 | `job_cancel` | Stop a background job |
+| `open_in_diffoniq` | Windows only: show the comparison of two folders, archives or files in a Diffoniq window, for the user to look at. Returns at once and learns nothing of what the user does there |
 
 Every answer starts with a summary of the whole comparison, then lists up to
 200 entries (`limit` asks for more, `only` for certain states). A path that

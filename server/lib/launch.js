@@ -18,9 +18,23 @@ const DOWNLOAD = 'https://diffoniq.com/';
 
 let commandName = 'diffoniq-mcp';
 
-function fail(text) {
+/** Says it on standard error and ends: the way of the two commands */
+function die(text) {
   process.stderr.write(commandName + ': ' + text + '\n');
   process.exit(1);
+}
+
+/** Why no binary can be started here. Thrown while one is looked for, so
+ *  that a caller can say it its own way: the commands end with it (run),
+ *  the bundle for Claude Desktop tells the assistant (locate, F85). */
+class NotFound extends Error {}
+
+/** @p code says which reason it is, for a caller with words of its own:
+ *  'not-installed' is the one that has a code so far */
+function fail(text, code) {
+  const error = new NotFound(text);
+  error.code = code || 'other';
+  throw error;
 }
 
 // Reads the default value of the App Paths key in the 64-bit view of the
@@ -202,25 +216,48 @@ function findBinary() {
   const server = findServer();
   if (!server) {
     fail('Diffoniq is not installed (DiffoniqC.exe not found). Install it from ' + DOWNLOAD +
-         ', or set DIFFONIQ_HOME to the folder of a portable copy.');
+         ', or set DIFFONIQ_HOME to the folder of a portable copy.', 'not-installed');
   }
   return server;
 }
 
-/** Start the binary with @p args and end with its exit code */
+/** The binary to start, or the reason there is none: { binary: <path> } or
+ *  { reason: <one sentence>, code: 'not-installed' | 'other' }. Never ends
+ *  the process. */
+function locate() {
+  try {
+    return { binary: findBinary() };
+  } catch (e) {
+    if (e instanceof NotFound) {
+      return { reason: e.message, code: e.code };
+    }
+    throw e;
+  }
+}
+
+/** Find the binary, start it with @p args and end with its exit code */
 function run(name, args) {
   commandName = name;
-  const binary = findBinary();
+  const found = locate();
+  if (!found.binary) {
+    die(found.reason);
+  }
+  start(name, found.binary, args);
+}
+
+/** Start @p binary with @p args and end with its exit code */
+function start(name, binary, args) {
+  commandName = name;
   const child = spawn(binary, args, { stdio: 'inherit', windowsHide: true });
   child.on('error', (err) => {
     // an existing binary the kernel cannot run: its loader is missing,
     // which on Linux means no glibc (AX17) - say that, not just ENOENT
     if (err.code === 'ENOENT' && process.platform === 'linux' && isFile(binary)) {
-      fail('could not start ' + binary + ': this system lacks what it needs to run - ' +
-           'glibc 2.28 or later (musl, as on Alpine, is not enough). ' +
-           'A Debian- or Ubuntu-based system works. See ' + DOWNLOAD);
+      die('could not start ' + binary + ': this system lacks what it needs to run - ' +
+          'glibc 2.28 or later (musl, as on Alpine, is not enough). ' +
+          'A Debian- or Ubuntu-based system works. See ' + DOWNLOAD);
     }
-    fail('could not start ' + binary + ': ' + err.message);
+    die('could not start ' + binary + ': ' + err.message);
   });
   const forwarded = ['SIGINT', 'SIGTERM'];
   child.on('exit', (code, signal) => {
@@ -239,4 +276,4 @@ function run(name, args) {
   }
 }
 
-module.exports = { run };
+module.exports = { run, locate, start };

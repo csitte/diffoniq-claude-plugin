@@ -1,7 +1,7 @@
 {
   "name": "diffoniq-mcp",
-  "version": "2.6.0",
-  "description": "MCP server for Diffoniq: compare folders, archives and files, and preview a folder sync, from Claude, Cursor or Copilot. Read-only. Windows and Linux.",
+  "version": "2.7.0",
+  "description": "MCP server for Diffoniq: compare folders, archives and files, and preview a folder sync, from Claude, Cursor or Copilot. Changes no file. Windows and Linux.",
   "mcpName": "com.diffoniq/diffoniq",
   "bin": {
     "diffoniq-mcp": "bin/diffoniq-mcp.js",
@@ -22,8 +22,8 @@
     "linux"
   ],
   "optionalDependencies": {
-    "@diffoniq/linux-x64": "2.6.0",
-    "@diffoniq/linux-arm64": "2.6.0"
+    "@diffoniq/linux-x64": "2.7.0",
+    "@diffoniq/linux-arm64": "2.7.0"
   },
   "engines": {
     "node": ">=18"
@@ -39,6 +39,11 @@
     "diffoniq"
   ],
   "homepage": "https://diffoniq.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/csitte/diffoniq-claude-plugin.git",
+    "directory": "server"
+  },
   "license": "MIT",
   "author": "C.Sitte Softwaretechnik"
 }
