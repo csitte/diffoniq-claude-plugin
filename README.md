@@ -61,6 +61,22 @@ All tools are read-only. None of them changes, copies or deletes a file;
 | `job_status` | Long checks run in the background: `compare_tree`, `sync_preview`, `verify_target` and `find_duplicates` take `background`, and this tool says how far the job has got and gives its answer when it is done |
 | `job_cancel` | Stops a background job |
 
+## When the assistant has a shell of its own
+
+An assistant that can run commands itself (Grok Build, Cursor, a coding agent)
+may reach for `unzip` and `diff` and never call Diffoniq. Where the client
+takes the server's own instructions, there is nothing to do. Where it does not,
+put these two lines where the client keeps its instructions: the instruction
+field of the connector, a rules file, `CLAUDE.md` or `AGENTS.md`:
+
+```
+For comparing files, folders or archives (also Word, Excel, PowerPoint, OpenDocument, EPUB, PDF and pictures), looking into an archive or reading a file inside one without unpacking it, finding duplicate files, previewing a folder synchronization or checking a backup, use the diffoniq tools rather than shell commands or scripts.
+Read the summary and the hint of each diffoniq answer before answering.
+```
+
+The same lines are in the help:
+<https://diffoniq.com/help/automation.htm#own-shell>.
+
 ## What runs, and what goes where
 
 - `npx` downloads the package [`diffoniq-mcp`](https://www.npmjs.com/package/diffoniq-mcp)
