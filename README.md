@@ -85,7 +85,7 @@ put these two lines where the client keeps its instructions: the instruction
 field of the connector, a rules file, `CLAUDE.md` or `AGENTS.md`:
 
 ```
-For comparing files, folders or archives (also Word, Excel, PowerPoint, OpenDocument, EPUB, PDF and pictures), looking into an archive or reading a file inside one without unpacking it, finding duplicate files, previewing a folder synchronization or checking a backup, use the diffoniq tools rather than shell commands or scripts.
+For comparing files, folders or archives (also Word, Excel, PowerPoint, OpenDocument, EPUB, PDF and pictures), looking into an archive or reading a file inside one without unpacking it, searching text in files, archives and documents, finding duplicate files, previewing a folder synchronization, checking a backup or what changed in a folder since a snapshot, use the diffoniq tools rather than shell commands or scripts.
 Read the summary and the hint of each diffoniq answer before answering.
 ```
 
