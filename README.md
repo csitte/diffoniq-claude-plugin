@@ -1,8 +1,9 @@
 # Diffoniq plugin for Claude
 
-Lets Claude compare folders, archives and text files on your Windows PC with
-[Diffoniq](https://diffoniq.com/), the folder, archive and file comparison for
-Windows (formerly WDiff32), and preview what a folder synchronization would do.
+Lets Claude compare and search folders, archives and files on your Windows PC
+with [Diffoniq](https://diffoniq.com/), the folder, archive and file comparison
+for Windows (formerly WDiff32), and preview what a folder synchronization would
+do.
 Ask "what changed between these two release folders?", "is my backup on the NAS
 complete?" or "what would mirroring this folder onto the USB drive delete?" and
 Claude answers from Diffoniq's comparison instead of reading the files itself.
@@ -34,7 +35,9 @@ In earlier versions, in two steps:
   its folder. `convert_file`, and Word, Excel and PowerPoint files in
   `compare_file`, need Diffoniq 2.4.1 or later; `verify_target` and background
   jobs need Diffoniq 2.6 or later; `find_duplicates` needs Diffoniq 2.7 or
-  later. The tools work in the free
+  later; `read_file`, `list_tree`, `search_text`, `snapshot_folder`, pictures
+  and PDF files in `compare_file` and the ready-made requests need Diffoniq 2.8
+  or later. The tools work in the free
   30-day evaluation; Diffoniq is commercial software with a one-time licence.
 - Node.js 18 or later, for `npx`.
 
@@ -47,19 +50,31 @@ In earlier versions, in two steps:
 
 ## Tools
 
-All tools are read-only. None of them changes, copies or deletes a file;
-`sync_preview` only shows a plan.
+No tool changes a file of yours. `sync_preview` only shows a plan, and
+`snapshot_folder` keeps its snapshots in Diffoniq's own folder, never in yours.
 
 | Tool | What it does |
 |---|---|
 | `compare_tree` | Compares two folders or archives (ZIP, 7z, archives inside archives): what differs, what exists on one side only, what was renamed or moved. Text files can be compared as text, so that line ends, encoding and, if asked, case and blanks do not count; such pairs keep states of their own and are never called identical |
-| `compare_file` | Two files: the lines that differ, with their line numbers on both sides. Word, Excel, PowerPoint, OpenDocument, EPUB and JSON files compare by their text, with the sheet and row, the slide or the section for every line. It also says whether the files are equal byte for byte, and gives each text file its encoding and line ends |
-| `convert_file` | One Word, Excel, PowerPoint, OpenDocument, EPUB or JSON file as text, with the place of every line, so Claude can read a document without comparing it |
+| `compare_file` | Two files: the lines that differ, with their line numbers on both sides. Word, Excel, PowerPoint, OpenDocument, EPUB, PDF and JSON files compare by their text, with the sheet and row, the slide, the page or the section for every line. It also says whether the files are equal byte for byte, and gives each text file its encoding and line ends. Two pictures that differ come with the changed areas and a picture of both sides, each area framed |
+| `convert_file` | One Word, Excel, PowerPoint, OpenDocument, EPUB, PDF or JSON file as text, with the place of every line, so Claude can read a document without comparing it. The file may also lie in an archive |
+| `read_file` | One text file as its lines, on the disk or inside an archive, without unpacking the archive. A long file is read in parts |
+| `list_tree` | What one folder or archive holds: files, folders and bytes, the largest folders, and every file whose name matches a pattern such as `*.ini`. Only names, sizes and times are read |
+| `search_text` | Where a text stands: in the files below a folder, inside archives without unpacking them, and in Word, Excel, PowerPoint, OpenDocument, EPUB and PDF documents, with file and line, page, sheet and row or slide. Files it could not search are named |
 | `sync_preview` | What synchronizing a target folder would create, copy, rename or, in mirror mode, delete |
-| `verify_target` | Checks a backup against the list of checksums that `/sync --manifest` left in it: reads every listed file back and names the files that differ, are missing or cannot be read |
+| `verify_target` | Checks a backup against the list of checksums that `/sync --manifest` left in it: reads every listed file back and names the files that differ, are missing or cannot be read. Held against a snapshot, it says what is new, changed or deleted in a folder since |
+| `snapshot_folder` | Reads every file below a folder once and keeps their checksums, sizes and times under a name, in Diffoniq's own folder. Later, `verify_target` says what changed since |
 | `find_duplicates` | The files below one or more folders that have the same content, the group that wastes the most space first. It lists and deletes nothing; which file to keep stays your decision. Archives count as files: their content is not looked into |
-| `job_status` | Long checks run in the background: `compare_tree`, `sync_preview`, `verify_target` and `find_duplicates` take `background`, and this tool says how far the job has got and gives its answer when it is done |
+| `job_status` | Long checks run in the background: `compare_tree`, `sync_preview`, `verify_target`, `snapshot_folder`, `find_duplicates`, `list_tree` and `search_text` take `background`, and this tool says how far the job has got and gives its answer when it is done |
 | `job_cancel` | Stops a background job |
+
+## Ready-made requests
+
+Diffoniq 2.8 also offers seven requests (MCP prompts) to pick instead of typing
+them: Claude Code shows them as `/mcp__diffoniq__<name>`, Claude Desktop in its
+**+** menu. You fill in the paths, and the request goes to Claude as if you had
+written it: `compare_folders`, `check_backup`, `find_duplicate_files`,
+`what_changed`, `preview_sync`, `changes_since_snapshot`, `find_text`.
 
 ## When the assistant has a shell of its own
 
