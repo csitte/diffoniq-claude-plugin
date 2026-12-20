@@ -2,7 +2,8 @@
   "mcpServers": {
     "diffoniq": {
       "command": "npx",
-      "args": ["-y", "diffoniq-mcp@2.7.0"]
+      "args": ["-y", "diffoniq-mcp@2.7.0"],
+      "env": { "DIFFONIQ_MCP_SKILL": "off" }
     }
   }
 }
