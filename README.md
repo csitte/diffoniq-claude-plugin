@@ -27,6 +27,41 @@ In earlier versions, in two steps:
 /plugin install diffoniq@diffoniq
 ```
 
+## Other assistants
+
+The plugin is for Claude Code. Other assistants need no plugin: one command
+tells them where Diffoniq's MCP server is. The path is the installer's; with
+the portable ZIP, put in the folder you unpacked it to.
+
+**GitHub Copilot CLI**
+
+```
+copilot mcp add diffoniq -- "C:\Program Files\Diffoniq\DiffoniqC.exe" --mcp
+```
+
+**OpenAI Codex**
+
+```
+codex mcp add diffoniq -- "C:\Program Files\Diffoniq\DiffoniqC.exe" --mcp
+```
+
+**Antigravity** (its command line is `agy`; here the path stands before the two
+dashes)
+
+```
+agy mcp add diffoniq "C:\Program Files\Diffoniq\DiffoniqC.exe" -- --mcp
+```
+
+**Grok Build** (the path stands before the two dashes here too)
+
+```
+grok mcp add diffoniq "C:\Program Files\Diffoniq\DiffoniqC.exe" -- --mcp
+```
+
+Each entry holds for your user account, in every folder. Claude Desktop, Cursor
+and VS Code with GitHub Copilot, and how to check an entry, are in the guide:
+<https://diffoniq.com/guides/mcp-server/#claude-code>.
+
 ## Requirements
 
 - Windows 10 or 11, 64-bit.
