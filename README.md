@@ -27,6 +27,13 @@ In earlier versions, in two steps:
 /plugin install diffoniq@diffoniq
 ```
 
+## Claude Desktop
+
+For Claude Desktop there is an extension, `diffoniq.mcpb`: download it from
+<https://diffoniq.com/download/> and open it with Claude Desktop. Its source is
+in the folder [`desktop-extension`](desktop-extension/), file for file as
+published.
+
 ## Other assistants
 
 The plugin is for Claude Code. Other assistants need no plugin: one command

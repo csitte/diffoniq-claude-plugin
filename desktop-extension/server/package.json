@@ -1,0 +1,8 @@
+{
+  "name": "diffoniq-mcpb-server",
+  "version": "2.8.1",
+  "private": true,
+  "description": "Starter of the Diffoniq extension for Claude Desktop",
+  "main": "index.js",
+  "license": "MIT"
+}

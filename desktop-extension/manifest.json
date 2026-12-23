@@ -1,0 +1,176 @@
+{
+  "manifest_version": "0.3",
+  "name": "diffoniq",
+  "display_name": "Diffoniq",
+  "version": "2.8.1",
+  "description": "Compare folders, archives and files with Diffoniq, find duplicate files and text, preview a folder sync, check a backup or what changed since a snapshot. Changes none of your files. Needs Diffoniq for Windows.",
+  "long_description": "Lets Claude use [Diffoniq](https://diffoniq.com/), the comparison tool for folders, archives and files on Windows. Claude can then find out:\n\n- what differs between two folders or archives (ZIP, 7z, TAR, also nested), and which files were renamed or moved\n- which lines differ between two text files\n- which rows and cells differ between two tables - CSV, Excel or OpenDocument - matched by a key column, whatever their order (Diffoniq 2.8 or later)\n- where two pictures differ, with the changed areas marked (Diffoniq 2.8 or later)\n- what a Word, Excel, PowerPoint or PDF file says as text, page by page for a PDF\n- which files exist more than once\n- what synchronizing a backup folder would copy, rename or delete, without doing it\n- whether a backup still matches the checksums written with it\n- what changed in a folder since a snapshot taken earlier: new, changed and deleted files (Diffoniq 2.8 or later)\n- where a text stands in the files below a folder, also inside archives and in Word, Excel, PowerPoint and PDF files (Diffoniq 2.8 or later)\n\nClaude can also open a comparison in a Diffoniq window for you to look at, when you ask for it.\n\nNo tool changes a file of yours; snapshots are kept in Diffoniq's own folder. In a window opened this way you can edit and synchronize yourself, as in any Diffoniq window.\n\n**Diffoniq must be installed**, version 2.7 or later, from https://diffoniq.com/download/. The MCP server is part of Diffoniq; this extension only finds it and passes the connection through. Without Diffoniq the extension says so and names the download page.\n\nDiffoniq is commercial software, free to evaluate for 30 days; after that, continued use requires a license. The extension itself is free and needs no account.",
+  "author": {
+    "name": "C.Sitte Softwaretechnik e.U.",
+    "url": "https://github.com/csitte"
+  },
+  "homepage": "https://diffoniq.com/",
+  "documentation": "https://diffoniq.com/guides/mcp-server/",
+  "support": "https://diffoniq.com/support/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/csitte/diffoniq-claude-plugin.git"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "compare_tree",
+      "description": "Compare two folders or archives (ZIP, 7z, TAR; archives inside archives are looked into): what differs, what exists on one side only, what was renamed or moved"
+    },
+    {
+      "name": "compare_file",
+      "description": "Compare two files: text, Word, Excel, PowerPoint, OpenDocument, EPUB, PDF and JSON line by line, two pictures by their pixels, binary files by their bytes"
+    },
+    {
+      "name": "compare_table",
+      "description": "Compare two tables (CSV, Excel, OpenDocument) by a key column, whatever the row order: the changed cells and the rows on one side only"
+    },
+    {
+      "name": "convert_file",
+      "description": "Read one Word, Excel, PowerPoint, OpenDocument, EPUB, PDF or JSON file as text"
+    },
+    {
+      "name": "sync_preview",
+      "description": "What synchronizing a target folder would create, copy, rename or delete - a dry run"
+    },
+    {
+      "name": "verify_target",
+      "description": "Check a backup against the list of checksums a synchronization left in it"
+    },
+    {
+      "name": "snapshot_folder",
+      "description": "Take a snapshot of a folder: the checksums of its files, kept in Diffoniq's own folder, so that verify_target can later say what changed since"
+    },
+    {
+      "name": "find_duplicates",
+      "description": "The files below one or more folders that have the same content; it lists, it deletes nothing"
+    },
+    {
+      "name": "dedupe_preview",
+      "description": "Which copies of duplicate files would go to the recycle bin, by the rules you give for the copy that stays; it plans, it deletes nothing"
+    },
+    {
+      "name": "list_tree",
+      "description": "What one folder or archive holds: the files, folders and sizes below it, one folder at a time"
+    },
+    {
+      "name": "read_file",
+      "description": "Read one text file as its lines, also from inside an archive, without unpacking it"
+    },
+    {
+      "name": "search_text",
+      "description": "Find a text in the files below a folder, in archives and in documents, with the line and the page, sheet or slide"
+    },
+    {
+      "name": "job_status",
+      "description": "Ask how far a comparison or check running in the background has got, and get its answer"
+    },
+    {
+      "name": "job_cancel",
+      "description": "Stop a comparison or check running in the background"
+    },
+    {
+      "name": "open_in_diffoniq",
+      "description": "Show a comparison of two folders, archives or files in a Diffoniq window, for you to look at"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "compare_folders",
+      "description": "Lists what differs between two folders or archives, compared by content.",
+      "arguments": [
+        "left",
+        "right"
+      ],
+      "text": "Compare \"${arguments.left}\" with \"${arguments.right}\" using Diffoniq (compare_tree with content=true); either may be a folder or an archive. First say in one sentence whether they hold the same files. Then list what differs, in groups: only on the left, only on the right, changed, renamed or moved. Never call a file identical that was not compared. If there is a lot, name the folders with the most differences and ask me which one to look at."
+    },
+    {
+      "name": "check_backup",
+      "description": "Says what a backup is missing and whether it can be relied on.",
+      "arguments": [
+        "source",
+        "backup"
+      ],
+      "text": "Check whether the backup in \"${arguments.backup}\" holds everything that is in \"${arguments.source}\". Compare the two with Diffoniq (compare_tree with content=true; in the background if it is large). Tell me what is missing in the backup, what differs in content, and what the backup holds that the source no longer has. If the backup has a list of checksums, check it with verify_target as well. End with a clear answer: can I rely on this backup, and if not, what should I do?"
+    },
+    {
+      "name": "find_duplicate_files",
+      "description": "Finds the files with the same content and the space they take; deletes nothing.",
+      "arguments": [
+        "folder"
+      ],
+      "text": "Find the files with the same content below \"${arguments.folder}\" with Diffoniq (find_duplicates). Show the groups that take the most space first and say how much space the copies take in all. If some files could not be read, say that there may be more duplicates. Delete nothing. Tell me which copy of each group you would keep and why, and wait for my decision."
+    },
+    {
+      "name": "what_changed",
+      "description": "Explains in plain words what changed between two versions of a file.",
+      "arguments": [
+        "old",
+        "new"
+      ],
+      "text": "Compare \"${arguments.old}\" (the older version) with \"${arguments.new}\" (the newer one) using Diffoniq (compare_file). Tell me in plain words what changed, the most important first. For a document say where each change is: page, sheet and row, slide or section. For two pictures describe what differs and where. Quote changed passages briefly. If only the form differs (line ends, encoding, formatting), say so."
+    },
+    {
+      "name": "preview_sync",
+      "description": "Shows what a synchronization would copy, replace and delete, without doing it.",
+      "arguments": [
+        "source",
+        "target",
+        "mode"
+      ],
+      "text": "Show me what bringing \"${arguments.target}\" up to date from \"${arguments.source}\" would do, with Diffoniq (sync_preview, mode ${arguments.mode}). Change nothing. List what would be copied, replaced, renamed and deleted, with counts and sizes. Point out every deletion and every file that would be replaced although the one in the target is newer. Then name the command that carries the plan out, and run nothing until I say so."
+    },
+    {
+      "name": "changes_since_snapshot",
+      "description": "Says which files are new, changed or deleted since a snapshot of the folder (Diffoniq 2.8 or later).",
+      "arguments": [
+        "folder",
+        "snapshot"
+      ],
+      "text": "Tell me what changed in \"${arguments.folder}\" since the snapshot \"${arguments.snapshot}\", with Diffoniq (verify_target with path and snapshot; for a large folder quick=true first, then say that only sizes and times were compared and offer the full check). List the new, changed and deleted files, grouped by folder, the most important first. A file that is deleted under one name and new under another was probably renamed or moved: say so. If there is no snapshot of that name, offer to take one now with snapshot_folder."
+    },
+    {
+      "name": "find_text",
+      "description": "Says in which files, archives and documents a text stands, and where (Diffoniq 2.8 or later).",
+      "arguments": [
+        "folder",
+        "text"
+      ],
+      "text": "Find \"${arguments.text}\" below \"${arguments.folder}\" with Diffoniq (search_text). Tell me in which files it stands and where - the line, or in a document the page, sheet or slide - and quote the lines briefly, grouped by file, the files with the most matches first. If files could not be read or hold no text to search, name them: then the text may still stand elsewhere."
+    }
+  ],
+  "keywords": [
+    "diff",
+    "compare",
+    "folder-compare",
+    "archive",
+    "duplicates",
+    "sync",
+    "backup",
+    "diffoniq"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
