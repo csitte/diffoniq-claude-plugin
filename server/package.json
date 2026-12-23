@@ -1,6 +1,6 @@
 {
   "name": "diffoniq-mcp",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "MCP server for Diffoniq: compare folders, archives and files, and preview a folder sync, from Claude, Cursor or Copilot. Changes no file. Windows and Linux.",
   "mcpName": "com.diffoniq/diffoniq",
   "bin": {
@@ -22,8 +22,8 @@
     "linux"
   ],
   "optionalDependencies": {
-    "@diffoniq/linux-x64": "2.7.0",
-    "@diffoniq/linux-arm64": "2.7.0"
+    "@diffoniq/linux-x64": "2.8.0",
+    "@diffoniq/linux-arm64": "2.8.0"
   },
   "engines": {
     "node": ">=18"

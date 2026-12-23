@@ -43,7 +43,7 @@ In earlier versions, in two steps:
 
 ## What the plugin contains
 
-- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.7.0`.
+- **An MCP server entry** (`.mcp.json`) that starts `npx -y diffoniq-mcp@2.8.0`.
 - **A skill** (`skills/diffoniq/SKILL.md`) that tells Claude which tool answers
   which question, how to read the summary first, and when to ask before
   downloading files kept online only.
@@ -95,7 +95,7 @@ The same lines are in the help:
 ## What runs, and what goes where
 
 - `npx` downloads the package [`diffoniq-mcp`](https://www.npmjs.com/package/diffoniq-mcp)
-  in exactly version 2.7.0 from the npm registry. It is a small MIT-licensed
+  in exactly version 2.8.0 from the npm registry. It is a small MIT-licensed
   JavaScript starter, published by the maker of Diffoniq. Its only dependencies
   are two optional packages with the Linux program, which npm skips on Windows.
 - That file looks up where Diffoniq is installed: it reads the
@@ -114,7 +114,7 @@ The same lines are in the help:
 ## Source of the starter
 
 The folder [`server/`](server/) holds the source of the npm package
-`diffoniq-mcp`, file for file as published in version 2.7.0. It is the starter
+`diffoniq-mcp`, file for file as published in version 2.8.0. It is the starter
 that `npx` runs: it finds Diffoniq on this computer and passes stdin, stdout
 and stderr through. [`server/lib/launch.js`](server/lib/launch.js) says where
 it looks.

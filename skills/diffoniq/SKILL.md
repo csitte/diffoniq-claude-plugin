@@ -162,8 +162,8 @@ switched it on.
 - **Two tables: `compare_table`, not `compare_file`.** It pairs the rows
   by a key column, so a sorted or extended export does not show every row
   as changed. Without `key` Diffoniq chooses one (`keyChosen`): name it to
-  the user, and if almost every row is `changed`, call again with another
-  of `keyCandidates`. Rows marked `duplicateKey` or `noKey` were not
+  the user, and if almost every row is `changed` or on one side only, call
+  again with another of `keyCandidates`. Rows marked `duplicateKey` or `noKey` were not
   paired - never report them as added or removed. Cells compare as text:
   `1.50` is not `1.5`.
 - **Where a text stands: `search_text`.** It reads text files, documents
