@@ -241,7 +241,7 @@ switched it on.
     a new preview and show it again.
   - **Otherwise**, or when `apply_plan` is refused because your client
     cannot show such a question, carry it out with
-    `DiffoniqC /sync --execute-plan "<planFile>"` (Linux:
+    `DiffoniqC --sync --execute-plan "<planFile>"` (Linux:
     `diffoniq --sync --execute-plan "<planFile>"`) in the terminal - a
     command, not a tool. That run does exactly what the preview showed:
     roots, mode and switches come from the file, a file that appeared since

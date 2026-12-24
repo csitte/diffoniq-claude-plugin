@@ -1,7 +1,7 @@
 {
   "name": "diffoniq",
   "displayName": "Diffoniq",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Compare and search folders, archives and files on Windows with Diffoniq, preview what a folder sync would copy or delete, check a backup or what changed since a snapshot, and find duplicate files. Changes none of your files; needs Diffoniq installed.",
   "author": {
     "name": "C.Sitte Softwaretechnik e.U.",
